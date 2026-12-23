@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Английский с монстриком</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='52' r='42' fill='%23ff8a2b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='28' cy='44' r='11'/%3E%3Ccircle cx='50' cy='38' r='11'/%3E%3Ccircle cx='72' cy='44' r='11'/%3E%3C/g%3E%3Cg fill='%231d2b45'%3E%3Ccircle cx='29' cy='45' r='5'/%3E%3Ccircle cx='51' cy='39' r='5'/%3E%3Ccircle cx='73' cy='45' r='5'/%3E%3C/g%3E%3Cpath d='M32 64q18 6 36 0q-4 18-18 18t-18-18Z' fill='%236d1f2c'/%3E%3C/svg%3E">
+<meta name="description" content="Короткие миссии по английскому для детей 8–10 лет: задания, движение, игры и коллекция монстриков.">
+<meta property="og:title" content="Английский с монстриком">
+<meta property="og:description" content="Короткие миссии по английскому для детей 8–10 лет: задания, движение, игры и коллекция монстриков.">
+<meta name="theme-color" content="#1259b8">
+<meta name="claude:search" content="Интерактивный тренажёр английского для начинающего школьника 8–10 лет. Четырнадцать коротких миссий: девять на повторение и пять с новыми темами. Ребёнок выбирает ответ, собирает предложения, ищет пары, слушает и пишет слова, играет в снежки и крестики-нолики, собирает монстриков. Зимняя картинка с трёхглазым монстриком и снеговиком, звёзды за темы, работа над ошибками. English trainer, quiz, learning game for kids.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d3a);--ink:light-dark(#12264a,#eef5ff);--soft:light-dark(#4a5d80,#b4c6e6);--card:light-dark(#e3f1ff,#17305a);--card2:light-dark(#ffe9d3,#4a2f1c);--line:light-dark(#b9d6f5,#34548a);--sky:light-dark(#1259b8,#071429);--or:#ff7a1a;--ok:light-dark(#0b7a3b,#6fe3a0);--okb:light-dark(#d6f7e2,#12402b);--no:light-dark(#b3261e,#ffaca4);--nob:light-dark(#ffe1dd,#4d1f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.en{font-family:"Balsamiq Sans",Nunito,sans-serif;line-height:1.1;margin:0}
+h2{font-size:32px}p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.big{background:var(--or);color:#2a1000;font-weight:800;font-size:18px;border-radius:16px;padding:12px 24px;box-shadow:0 4px 0 #b84e05}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #b84e05}.big:disabled{opacity:.4;cursor:default}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+.hero{background:var(--sky);color:#fff;padding-top:30px;overflow:hidden}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{margin:10px 0 18px;max-width:34em;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ghost{border:2px solid currentColor;border-radius:16px;padding:9px 18px;font-weight:800}
+.hero svg{display:block;width:100%;height:clamp(230px,34vw,360px);margin-top:4px}
+.fl{animation:f 7s linear infinite}@keyframes f{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
+.bob{animation:b 2.4s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(-10px)}}
+</style>
+<section class="hero">
+<div class="wrap"><h1>Английский с монстриком</h1>
+<p>Проходи короткие миссии и собирай монстриков. Всего их четырнадцать.</p>
+<div class="row"><button class="big" id="go">Начать</button><button class="ghost" id="exam">Большая проверка</button></div></div>
+<svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Оранжевый трёхглазый монстрик и снеговик на снежной горке">
+<circle cx="820" cy="70" r="42" fill="#ffe08a"/>
+<path d="M0 230Q220 110 430 210T860 180T1200 220V360H0Z" fill="#3f86dc"/>
+<path d="M0 280Q260 180 560 262T1200 250V360H0Z" fill="#a9d3fb"/>
+<g id="trees"></g>
+<path d="M0 325Q330 240 640 296T1200 300V360H0Z" fill="#fff"/>
+<ellipse cx="520" cy="322" rx="92" ry="12" fill="#c5e0fa"/><ellipse cx="712" cy="326" rx="76" ry="11" fill="#c5e0fa"/>
+<svg x="410" y="112" width="220" height="220" viewBox="0 0 200 200" overflow="visible"><g class="bob" id="hm"></g></svg>
+<svg x="610" y="108" width="210" height="225" viewBox="0 0 200 210" id="hs"></svg>
+<g class="fl" fill="#fff" id="flakes"></g>
+</svg>
+</section>
+<style>
+.band{padding-block:34px}
+.band>.wrap>p{color:var(--soft);margin:6px 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tile{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;text-align:left;background:var(--card);border-radius:20px;padding:10px 14px;width:100%}
+.tile:hover{filter:brightness(1.04)}.new .tile,#nov .tile{background:var(--card2)}
+.zoo{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;text-align:center;font-weight:800}.zoo svg{width:100%;height:96px;display:block}.zoo .lk svg{filter:brightness(0);opacity:.16}:root[data-theme=dark] .zoo .lk svg{filter:brightness(0) invert(1)}
+.tile svg{width:76px;height:76px;display:block}
+.tile b{font:700 19px/1.15 "Balsamiq Sans",Nunito,sans-serif;display:block}.tile span{font-size:15px;color:var(--soft);display:block;line-height:1.3;margin-top:3px}
+.st{display:flex;gap:3px;margin-top:6px}.st svg{width:20px;height:20px}
+.new{background:light-dark(#fff6ec,#10264a)}
+details{border-top:2px solid var(--line);padding-top:6px}summary{cursor:pointer;font-weight:800;min-height:44px;padding-top:9px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--card);overflow:hidden}.bar i u{display:block;height:100%;background:var(--or)}
+</style>
+<section class="band"><div class="wrap"><h2>Повторяем</h2><p>Каждая миссия минут на семь: задания, движение и игра. Вопросы каждый раз разные.</p><div class="tiles" id="rev"></div></div></section>
+<section class="band new"><div class="wrap"><h2>Новые темы</h2><p>Правило маленькими кусочками и сразу задания. Минут на десять.</p><div class="tiles" id="nov"></div></div></section>
+<section class="band"><div class="wrap"><h2>Мои монстрики</h2><p id="mc"></p><div class="zoo" id="zoo"></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="row" style="margin-bottom:22px"><button class="ghost" id="sno">Снежки</button><button class="ghost" id="errs">Работа над ошибками</button><button class="ghost" id="ttt">Крестики-нолики</button><button class="ghost" id="voice" aria-pressed="true">Голос включён</button></div>
+<details><summary>Для взрослых: как идут дела</summary><p style="color:var(--soft);margin-bottom:12px">Доля верных ответов с первой попытки. Прогресс хранится только в этом браузере.</p><div id="stat"></div></details>
+</div></section>
+</main>
+
+<main id="play" hidden>
+<style>
+#play{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;gap:12px;align-items:center;padding-block:10px;width:100%}
+.top .x{width:44px;font-size:28px;line-height:1}
+.pr{flex:1;height:16px;border-radius:8px;background:var(--card);overflow:hidden}.pr i{display:block;height:100%;background:var(--or);border-radius:8px;transition:width .3s}
+.top .rule{border:2px solid var(--line);border-radius:12px;padding:4px 12px;font-weight:800;font-size:15px}
+.sky{position:relative;height:min(56vh,430px);background:#1259b8;border-radius:20px;overflow:hidden;margin-top:10px}
+.sn{position:absolute;top:0;width:31%;aspect-ratio:1;max-width:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 55%,#c5e0fa);color:#12264a;font:700 clamp(15px,4.4vw,20px)/1.1 "Balsamiq Sans",Nunito,sans-serif;padding:6px;animation:fall var(--d) linear forwards}
+.sn.good{background:#7fe3a5}.sn.bad{background:#ffb0a8;opacity:.6}@keyframes fall{from{transform:translateY(-110%)}to{transform:translateY(430px)}}
+@media (prefers-reduced-motion:reduce){.sn{top:30%}}
+#box{flex:1;width:100%;max-width:720px;padding-block:8px 24px}
+#box h3{font:700 17px/1.3 Nunito,sans-serif;color:var(--soft);margin-bottom:12px}
+.pic svg{display:block;height:190px;max-width:100%;margin:0 auto 12px}
+.q{font-size:clamp(25px,6.4vw,34px);line-height:1.3;margin-bottom:4px}
+.ru{color:var(--soft);margin-bottom:14px}
+.q u{text-decoration:none;border-bottom:3px solid var(--or);padding:0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:16px}
+.o{background:var(--card);border:3px solid transparent;border-radius:16px;padding:10px 14px;font:700 21px/1.25 "Balsamiq Sans",Nunito,sans-serif;min-height:56px}
+.o.on{border-color:var(--or)}.o.good{background:var(--okb);border-color:var(--ok)}.o.bad{background:var(--nob);border-color:var(--no)}.o:disabled{cursor:default}
+.line{min-height:66px;border-bottom:3px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0;align-items:center;font-size:26px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.bank .o,.line .o{padding:6px 14px;min-height:48px}
+.bank .o.used{opacity:.2}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two>div{display:grid;gap:8px;align-content:start}
+.col{background:var(--card);border:3px solid transparent;border-radius:16px;padding:12px;min-height:150px;font-size:19px;text-align:center;width:100%;vertical-align:top;display:flex;flex-direction:column;gap:4px}
+.col b{font-size:17px;color:var(--soft)}
+.txt{background:var(--card);border-radius:18px;padding:14px 18px;font:400 20px/1.5 "Balsamiq Sans",Nunito,sans-serif;margin-bottom:16px}
+input{font:700 26px "Balsamiq Sans",Nunito,sans-serif;width:100%;max-width:420px;padding:10px 16px;border-radius:16px;border:3px solid var(--line);background:var(--bg);color:inherit}
+.say{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 16px;font-weight:800}
+.say svg{width:22px;height:22px}
+#fb{position:sticky;bottom:0;padding:14px 0 max(14px,env(safe-area-inset-bottom,0px));background:var(--okb)}#fb.no{background:var(--nob)}
+#fb .wrap{max-width:720px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#fb b{color:var(--ok);font-size:19px}#fb.no b{color:var(--no)}#fb div div{flex:1 1 240px}
+.th{display:grid;gap:8px;margin:14px 0 20px;padding:0;list-style:none}.th li{background:var(--card);border-radius:16px;padding:10px 16px;display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center}
+.th .en{font-size:22px}.th small{font-size:15px;color:var(--soft);display:block}.th button svg{width:26px;height:26px}
+.end{text-align:center;padding-top:20px}.end .pic svg{height:230px}.end .st{justify-content:center;margin:12px}.end .st svg{width:52px;height:52px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto 16px}.g .o{aspect-ratio:1;font-size:clamp(19px,5.5vw,26px);padding:4px}.g svg{width:70%;display:block;margin:auto}
+</style>
+<div class="wrap top" id="top"><button class="x" id="quit" aria-label="Выйти">×</button><div class="pr"><i id="pb"></i></div><button class="rule" id="rule">Правило</button></div>
+<div class="wrap" id="box"></div>
+<div id="fb" role="status" hidden></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),pk=a=>a[R(a.length)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- картинки ---------- */
+const COL={green:'#4fb84a',red:'#e5443a',yellow:'#ffd23c',grey:'#9aa3ad',pink:'#ff9ac4',brown:'#96603a',white:'#ffffff',blue:'#5aa9ee',orange:'#ff8a2b'};
+const INK='#1d2b45';
+const wrap=(s,vb='0 0 200 200')=>`<svg viewBox="${vb}" aria-hidden="true">${s}</svg>`;
+const row=(n,gap)=>Array.from({length:n},(_,i)=>(i-(n-1)/2)*gap);
+function monG({eyes=3,legs=4,arms=2,ears=2,c='orange',mood='ok',pose=''}={}){
+ const f=COL[c];let s='';
+ const L=row(legs,100/Math.max(legs,3));
+ s+=L.map(x=>`<path d="M${100+x} 140V${pose=='jump'?166:180}h${x<0?-12:12}" fill="none" stroke="${f}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"${pose=='run'?` transform="rotate(${x<0?28:-28} ${100+x} 140)"`:''}/>`).join('');
+ for(let i=0;i<arms;i++){const d=i%2?1:-1,k=Math.floor(i/2),y=104+k*22,up=pose=='jump'||mood=='happy'?-40:-22;
+  s+=`<path d="M${100+d*52} ${y}l${d*30} ${up}m0 0l${d*2} -14m${-d*2} 14l${d*14} -6" fill="none" stroke="${f}" stroke-width="8" stroke-linecap="round"/>`}
+ for(let i=0;i<ears;i++){const d=i%2?1:-1,k=Math.floor(i/2);s+=`<ellipse cx="${100+d*(34+k*20)}" cy="${46+k*16}" rx="11" ry="21" transform="rotate(${d*(28+k*25)} ${100+d*(34+k*20)} ${46+k*16})" fill="${f}" stroke="${INK}" stroke-opacity=".25" stroke-width="3"/>`}
+ s+=`<path d="M40 108C40 66 64 46 100 46s60 20 60 62-24 54-60 54-60-12-60-54Z" fill="${f}"/><path d="M150 76c14 30 6 78-50 86 40 2 60-14 60-54 0-14-4-24-10-32Z" fill="${INK}" opacity=".13"/><circle cx="64" cy="132" r="5" fill="${INK}" opacity=".15"/><circle cx="76" cy="144" r="4" fill="${INK}" opacity=".15"/>`;
+ const g=Math.min(34,100/eyes),r=Math.min(15,g*.46);
+ s+=row(eyes,g).map((x,i)=>{const y=90-(i%2?9:0);return pose=='sleep'?`<path d="M${100+x-r} ${y}q${r} ${r} ${r*2} 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="${100+x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${102+x}" cy="${y+2}" r="${r*.5}" fill="${INK}"/>`}).join('');
+ s+=mood=='sad'?`<path d="M82 136q18 -16 36 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:pose=='sleep'?`<ellipse cx="100" cy="128" rx="7" ry="8" fill="${INK}"/>`:`<path d="M74 118q26 6 52 0q-6 28-26 28t-26-28Z" fill="#6d1f2c"/><path d="M84 120l6 10 6-9Z" fill="#fff"/>`;
+ if(pose=='sleep')s+=`<g font-family="sans-serif" font-weight="800" fill="#4a8fe0"><text x="152" y="48" font-size="24">z</text><text x="170" y="28" font-size="30">Z</text></g>`;
+ if(pose=='run')s+=`<path d="M6 90h24M0 112h28M8 134h24" stroke="#7fb2ea" stroke-width="6" stroke-linecap="round"/>`;
+ if(pose=='jump')s=`<g transform="translate(0 -14)">${s}</g><ellipse cx="100" cy="190" rx="46" ry="6" fill="#7fb2ea"/>`;
+ if(pose=='swim')s=`<g transform="translate(0 12)">${s}</g><path d="M-10 142q14-12 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0V210H-10Z" fill="#3f8fe6"/><path d="M0 166q14-10 28 0t28 0m60 6q14-10 28 0t28 0" stroke="#bfe0ff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ return s}
+function snowG({hat=1,scarf=1,b=3,c='white'}={}){
+ const f=c=='white'?'#f4faff':COL[c];
+ let s=`<g stroke="#8a5a34" stroke-width="5" stroke-linecap="round" fill="none"><path d="M64 104L26 78m0 0l-10-4m10 4l0-13"/><path d="M136 104l38-26m0 0l10-4m-10 4l0-13"/></g><g fill="${f}" stroke="${INK}" stroke-opacity=".28" stroke-width="3"><circle cx="100" cy="158" r="46"/><circle cx="100" cy="100" r="34"/><circle cx="100" cy="56" r="26"/></g><circle cx="91" cy="51" r="4" fill="${INK}"/><circle cx="110" cy="51" r="4" fill="${INK}"/><path d="M100 57l-30 8 30 2Z" fill="#ff8a2b"/><path d="M98 71q8 5 15-3" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ if(hat)s+=`<path d="M80 6h40v27H80Z" fill="#26396b"/><path d="M80 24h40v9H80Z" fill="#e5443a"/><path d="M66 31h68v7H66Z" rx="3" fill="#26396b"/>`;
+ if(scarf)s+=`<path d="M74 76q26 14 52 0v12q-26 14-52 0Z" fill="#e5443a"/><path d="M112 86l16-2 2 34-16 2Z" fill="#c22f27"/>`;
+ const Y=[108,140,158,176,122].slice(0,b);s+=Y.map(y=>`<circle cx="100" cy="${y}" r="5" fill="#e5443a" stroke="${INK}" stroke-width="1.5"/>`).join('');
+ return s}
+const cat=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-24 0V-34L-14-24H14L24-34V0Q24 18 0 18T-24 0Z" fill="#ff8a2b"/><circle cx="-9" cy="-7" r="4" fill="${INK}"/><circle cx="9" cy="-7" r="4" fill="${INK}"/><path d="M-4 2h8l-4 5ZM-30 4l16 1m28 0l16-1" stroke="${INK}" stroke-width="2" fill="${INK}"/></g>`;
+const ball=(x,y,r=16)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e5443a"/><path d="M${x-r} ${y}q${r} ${-r*.7} ${r*2} 0" stroke="#fff" stroke-width="4" fill="none"/>`;
+const table=x=>`<path d="M${x} 78h120v13H${x}Z" fill="#b87842"/><path d="M${x+10} 91h11v69h-11ZM${x+99} 91h11v69h-11Z" fill="#96603a"/>`;
+const box=(x,w=80,h=64)=>`<path d="M${x} ${160-h}h${w}v${h}h${-w}Z" fill="#5aa9ee"/><path d="M${x+w*.42} ${160-h}h${w*.16}v${h}h${-w*.16}Z" fill="#ffd23c"/>`;
+const P={
+ mon:o=>wrap(monG(o)),snow:o=>wrap(snowG(o),'0 0 200 210'),
+ face:o=>{const n=o.n||1;return wrap(Array.from({length:n},(_,i)=>`<g transform="translate(${i*120} 0)"><circle cx="60" cy="60" r="50" fill="${COL[o.c]}" stroke="${INK}" stroke-width="7"/><circle cx="43" cy="48" r="6" fill="${INK}"/><circle cx="77" cy="48" r="6" fill="${INK}"/><path d="M36 72q24 24 48 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/></g>`).join(''),`0 0 ${n*120} 120`)},
+ where:o=>{const g=`<path d="M0 158h260v32H0Z" fill="#d8b98f"/><path d="M0 0h260v158H0Z" fill="#fdf0d5"/>`,s={on:table(70)+cat(130,60),under:table(70)+cat(130,142,.95),by:table(20)+cat(185,142),in:`<path d="M80 100h100v14H80Z" fill="#2f6fb0"/>${cat(130,98)}${box(80,100,56)}<path d="M80 104l-24-12 8-10 22 22ZM180 104l24-12-8-10-22 22Z" fill="#8cc6fa"/>`,behind:cat(172,96,1.1)+box(80,100,76),between:box(14)+box(166)+cat(130,142)}[o.p];return wrap(g+s,'0 0 260 190')},
+ can:o=>wrap(monG({c:o.c||'blue',eyes:2,legs:2,arms:2,pose:o.v})+(o.ok?`<circle cx="34" cy="34" r="25" fill="#0b8f45"/><path d="M22 34l9 10 16-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`:`<circle cx="34" cy="34" r="25" fill="#d5362c"/><path d="M25 25l18 18m0-18l-18 18" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`)),
+ clock:o=>{const m=o.half?180:0,h=o.h*30+(o.half?15:0);return wrap(`<circle cx="100" cy="100" r="88" fill="#fff" stroke="#1259b8" stroke-width="12"/>${Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return `<text x="${100+66*Math.sin(a)}" y="${107-66*Math.cos(a)}" text-anchor="middle" font-size="20" font-weight="800" font-family="sans-serif" fill="${INK}">${i+1}</text>`}).join('')}<path d="M100 100V62" stroke="${INK}" stroke-width="9" stroke-linecap="round" transform="rotate(${h} 100 100)"/><path d="M100 100V40" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" transform="rotate(${m} 100 100)"/><circle cx="100" cy="100" r="7" fill="${INK}"/>`)},
+ room:()=>wrap(`<path d="M0 0h340v165H0Z" fill="#fdf0d5"/><path d="M0 158h340v42H0Z" fill="#d8b98f"/><path d="M18 22h76v76H18Z" fill="#8cc6fa" stroke="#fff" stroke-width="7"/><path d="M56 22v76M18 60h76" stroke="#fff" stroke-width="5"/><g stroke="#96603a" stroke-width="5"><path d="M236 18h40v34h-40Z" fill="#ffd23c"/><path d="M288 18h40v34h-40Z" fill="#ff9ac4"/></g>${table(115)}${cat(175,60)}${ball(146,146,13)}${ball(175,146,13)}${ball(204,146,13)}${box(252,70,54)}`,'0 0 340 200'),
+ cats:o=>wrap(Array.from({length:o.n},(_,i)=>o.k=='ball'?ball(35+i*62,40,24):cat(35+i*62,44)).join(''),`0 0 ${o.n*62+8} 75`),
+ abc:o=>wrap(`<path d="M22 20h156v160H22Z" fill="#fff"/><path d="M22 60h156M22 100h156M22 140h156M62 20v160M102 20v160M142 20v160" stroke="#a9d3fb" stroke-width="3"/><text x="100" y="${o.s?122:132}" text-anchor="middle" font-size="${o.s||92}" font-weight="700" font-family="Balsamiq Sans,sans-serif" fill="#1259b8">${o.x}</text>`)
+};
+const pic=p=>P[p[0]](p[1]||{});
+const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.200l1.400-7L2 9.400l7-.8Z" fill="${on?'#ffb300':'none'}" stroke="${on?'#ffb300':'currentColor'}" stroke-opacity="${on?1:.4}" stroke-width="1.800" stroke-linejoin="round"/></svg>`;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg>';
+
+/* ---------- задания: c выбрать, b собрать, m пары, s разложить, w написать, l послушать ---------- */
+const c=(q,a,o,x={})=>({t:'c',q,a,o:[a,...o],...x}),b=(ru,a,x=[],e={})=>({t:'b',ru,a,x,...e}),m=(pairs,h)=>({t:'m',pairs,h}),s=(cols,items,h)=>({t:'s',cols,items,h}),w=(ru,a,e={})=>({t:'w',ru,a,...e}),l=(a,o,h)=>({t:'l',a,o:[a,...o],h});
+const NUM=['','one','two','three','four','five','six'];
+const NR=['','один','два','три','четыре','пять','шесть'];
+const CR={green:'зелёный',red:'красный',yellow:'жёлтый',grey:'серый',pink:'розовый',brown:'коричневый',white:'белый',blue:'синий'};
+const some=(a,n)=>sh(a).slice(0,n);
+const hBe='I am. He, she, it is. You, we, they are.',hHas='He, she, it has got. Все остальные: have got.',hCan='После can и can’t слово не меняется: can run, а не can ran.';
+
+const T=[
+{id:'abc',r:1,n:'Буквы и звуки',d:'cat и name, but и cute, bird и turn',p:['abc',{x:'Aa'}],
+ th:[['cat, bat, hat','Нет e на конце: буква a короткая, похожа на «э»'],['name, cake, snake','Немая e на конце: a читается как в алфавите, «эй»'],['but, run, cup','u короткая, похожа на «а»'],['cute, mute, flute','С немой e: u звучит как «ю» или «у»'],['bird, girl, turn, surf','ir и ur звучат одинаково: длинный звук, похожий на «ё»']],
+ g:()=>[
+ s(['как cat','как name'],some([['bat',0],['fat',0],['rat',0],['mat',0],['hat',0],['fan',0]],3).concat(some([['Kate',1],['bake',1],['make',1],['cake',1],['snake',1]],3)),'Есть немая e на конце — читаем «эй», как в name.'),
+ s(['как but','как cute'],some([['run',0],['fun',0],['bus',0],['cup',0]],3).concat([['flute',1],['mute',1]]),'Немая e на конце меняет звук u.'),
+ s(['ir','ur'],[['b_rd',0],['t_rn',1],['g_rl',0],['t_rtle',1],['f_rst',0],['s_rf',1]],'bird, girl, first — с i. turn, turtle, surf — с u.'),
+ m([['N','n'],['V','v'],['W','w'],['E','e'],['Z','z']]),
+ ...some([['p_g','i','свинья'],['b_s','u','автобус'],['f_g','i','инжир'],['c_p','u','чашка'],['f_n','u','веселье'],['b_g','i','большой'],['r_n','u','бежать'],['d_g','i','копать']],3).map(([q,a,r])=>c(q,a,['i','u'].filter(z=>z!=a),{ru:r})),
+ ...some([['g_rl','i','девочка'],['t_rn','u','поворачивать'],['b_rd','i','птица'],['t_rtle','u','черепаха'],['f_rst','i','первый'],['th_rd','i','третий']],2).map(([q,a,r])=>c(q,a,['i','u'].filter(z=>z!=a),{ru:r})),
+ ...some([['cat','Kate'],['hat','hate'],['run','cute'],['but','bat'],['fan','fun'],['snake','cake']],3).map(z=>{z=sh(z);return l(z[0],[z[1]])}),
+ ...some([['змея','snake'],['торт','cake'],['кот','cat'],['шляпа','hat'],['имя','name'],['птица','bird']],2).map(z=>w(...z))]},
+{id:'be',r:1,n:'Цвета и am, is, are',d:'I am green. They are pink.',p:['face',{c:'green'}],
+ th:[['I am green.','I + am'],['He is red. She is yellow. It is grey.','he, she, it + is'],['You are brown. We are white. They are pink.','you, we, they + are']],
+ g:()=>[
+ ...some([['I','am',1],['He','is',1],['She','is',1],['It','is',1],['You','are',2],['We','are',2],['They','are',2]],5).map(([p,v,n])=>{const k=pk(Object.keys(CR));return c(`${p} ___ ${k}.`,v,['am','is','are'].filter(z=>z!=v),{p:['face',{c:k,n}],h:hBe})}),
+ ...some(Object.keys(CR),2).map(k=>c('It is ___.',k,some(Object.keys(CR).filter(z=>z!=k),3),{p:['face',{c:k}]})),
+ m(some(Object.entries(CR),5)),
+ ...some([['Он красный.','He is red.',['are']],['Они розовые.','They are pink.',['is']],['Мы белые.','We are white.',['am']],['Она жёлтая.','She is yellow.',['are']],['Я зелёный.','I am green.',['is']]],2).map(z=>b(...z,{h:hBe})),
+ b('Мой снеговик синий.','My snowman is blue.',['are'],{h:'В английском нельзя пропускать is: snowman is blue.'}),
+ ...some(Object.entries(CR),2).map(([a,r])=>w(r,a,{p:['face',{c:a}]}))]},
+{id:'can',r:1,n:'Can и can’t',d:'Кто что умеет: run, swim, ski, skate',p:['can',{v:'jump',ok:1}],
+ th:[['I can run.','Я умею бегать'],['He can’t jump.','can’t = cannot, не умеет'],['Can you swim?','В вопросе can идёт первым'],['He can run. She can run.','После can слово не меняется, и s не нужна']],
+ g:()=>[
+ ...some([['swim',1],['swim',0],['jump',1],['jump',0],['run',1],['run',0]],3).map(([v,ok])=>c(`He ___ ${v}.`,ok?'can':'can’t',[ok?'can’t':'can'],{p:['can',{v,ok}],h:'Галочка — умеет, крестик — не умеет.'})),
+ c('I can ___.','run',['ran','runs'],{ru:'Я умею бегать.',h:hCan}),
+ c('She can’t ___.','skate',['skates','skating'],{ru:'Она не умеет кататься на коньках.',h:hCan}),
+ c('___ you swim?','Can',['Are','Have'],{ru:'Ты умеешь плавать?'}),
+ m(some([['ski','кататься на лыжах'],['skate','кататься на коньках'],['sledge','кататься на санках'],['dig snow','копать снег'],['fly','летать'],['play hockey','играть в хоккей'],['make a snowman','лепить снеговика'],['swim','плавать']],5)),
+ ...some([['Он умеет бегать и прыгать.','He can run and jump.',['ran']],['Но он не умеет летать.','But he can’t fly.',['can']],['Мы не умеем играть в хоккей.','We can’t play hockey.',['can']],['Они могут слепить снеговика.','They can make a snowman.',['is']],['Моя сестра умеет кататься на коньках.','My sister can skate.',['skates']],['Мой брат не умеет кататься на лыжах.','My brother can’t ski.',['can']],['Ты умеешь плавать?','Can you swim?',['are']]],3).map(z=>b(...z,{h:hCan})),
+ ...some([['прыгать','jump'],['плавать','swim'],['бежать','run'],['летать','fly']],2).map(z=>w(...z)),
+ l('He can’t swim.',['He can swim.'],'В can’t звук длиннее: «кант».')]},
+{id:'where',r:1,n:'Где это?',d:'on, in, under, by, behind, between',p:['where',{p:'under'}],
+ th:[['on the table','на столе'],['in the box','в коробке'],['under the table','под столом'],['by the table','у стола, рядом'],['behind the box','за коробкой'],['between the boxes','между коробками'],['Where is he?','Сначала where, потом is, потом кто']],
+ g:()=>{const Z={on:'table',under:'table',by:'table',in:'box',behind:'box',between:'boxes'};return[
+ ...some(Object.keys(Z),5).map(k=>c(`Where is the cat? It is ___ the ${Z[k]}.`,k,some(Object.keys(Z).filter(z=>z!=k&&!(k=='between'&&z=='by')&&!(k=='by'&&z=='between')),3),{p:['where',{p:k}]})),
+ m([['on','на'],['in','в'],['under','под'],['by','рядом, у'],['behind','за, позади'],['between','между']]),
+ b('Где он?','Where is he?',['in'],{h:'Порядок: Where + is + he.'}),
+ ...some([['Где коробка?','Where is the box?',['are']],['Он в коробке.','He is in the box.',['on']],['Оно на стуле.','It is on the chair.',['in']],['Кот за столом (позади).','The cat is behind the table.',['under']],['Оно между окном и стулом.','It is between the window and the chair.',['by']]],3).map(z=>b(...z)),
+ ...some([['где','where'],['под','under'],['стол','table'],['дом','house'],['между','between']],2).map(z=>w(...z)),
+ l('It is under the table.',['It is on the table.','It is by the table.'])]}},
+{id:'my',r:1,n:'Я и мой',d:'I — my, he — his, they — their',p:['abc',{x:'my'}],
+ th:[['I — my','я — мой'],['you — your','ты — твой'],['he — his','он — его'],['she — her','она — её'],['it — its','оно — его (про предмет, животное)'],['we — our','мы — наш'],['they — their','они — их']],
+ g:()=>[
+ m([['I','my'],['you','your'],['he','his'],['she','her']]),m([['it','its'],['we','our'],['they','their'],['he','his']]),
+ ...some([['I have got a cat. It is ___ cat.','my',['his','our']],['He has got a car. It is ___ car.','his',['her','my']],['She has got a hat. It is ___ hat.','her',['his','your']],['We have got a house. It is ___ house.','our',['my','their']],['They have got a dog. It is ___ dog.','their',['our','his']],['You have got a bike. It is ___ bike.','your',['my','her']],['It has got a scarf. It is ___ scarf.','its',['our','my']]],5).map(z=>c(...z)),
+ s(['кто?','чей?'],some([['I',0],['she',0],['they',0],['we',0],['he',0]],3).concat(some([['my',1],['her',1],['their',1],['our',1],['his',1]],3))),
+ ...some([['Это мой папа.','It is my father.',['I']],['Это его вода.','It is his water.',['he']],['Его глаза зелёные.','His eyes are green.',['he']],['Это её брат.','It is her brother.',['she']]],2).map(z=>b(...z)),
+ ...some([['мой','my'],['наш','our'],['их','their'],['твой','your']],2).map(z=>w(...z))]},
+{id:'have',r:1,n:'Have got и has got',d:'Монстрики: сколько глаз, ног и рук',p:['mon',{c:'green',eyes:3,arms:1,ears:1}],
+ th:[['I, you, we, they have got','I have got a bike. — У меня есть велосипед.'],['he, she, it has got','She has got a bus. — У неё есть автобус.'],['one ear, three ears','Один — без s, больше одного — с s']],
+ g:()=>{const mm=()=>({eyes:2+R(4),legs:2+R(4),arms:1+R(4),ears:1+R(3),c:pk(['blue','pink','yellow','red'])}),one=(k,n)=>n==1?k.slice(0,-1):k;return[
+ ...some(['eyes','legs','arms','ears'],3).map(k=>{const o=mm(),n=o[k];return c(`He has got ___ ${one(k,n)}.`,NUM[n],some([1,2,3,4,5,6].filter(z=>z!=n),3).map(z=>NUM[z]),{p:['mon',o],h:'eyes — глаза, legs — ноги, arms — руки, ears — уши.'})}),
+ ...some([['I','have','a bike'],['You','have','a plane'],['She','has','a bus'],['We','have','a train'],['He','has','a ship'],['They','have','a car'],['It','has','a hat']],4).map(([p,a,x])=>c(`${p} ___ got ${x}.`,a,[a=='has'?'have':'has'],{h:hHas})),
+ s(['have got','has got'],[['I',0],['she',1],['they',0],['he',1],['we',0],['it',1]],hHas),
+ m([['eye','глаз'],['ear','ухо'],['mouth','рот'],['arm','рука'],['leg','нога'],['head','голова']]),
+ ...some([['У него три глаза.','He has got three eyes.',['have']],['У него один рот.','He has got one mouth.',['have']],['У меня есть велосипед.','I have got a bike.',['has']],['У нас есть поезд.','We have got a train.',['has']]],2).map(z=>b(...z,{h:hHas})),
+ c('He has got one ___.','gift',['gifts'],{ru:'У него один подарок.',h:'Один подарок — без s.'}),
+ ...some([['рот','mouth'],['голова','head'],['ухо','ear'],['нога','leg']],2).map(z=>w(...z))]}},
+{id:'snow',r:1,n:'Вопросы про снеговика',d:'Has it got a hat? How many buttons?',p:['snow',{}],
+ th:[['Has it got a hat?','Вопрос: has выходит вперёд'],['Yes, it has. No, it hasn’t.','Короткие ответы'],['How many buttons has it got?','Сколько + предметы + has it got'],['It is a snowman. It has got a scarf.','is — кто это, has got — что у него есть']],
+ g:()=>{const o={hat:R(2),scarf:R(2),b:2+R(3),c:pk(['blue','white','pink','green'])},p=['snow',o],hq='В вопросе has стоит перед it: has it got.';return[
+ c('Has it got a hat?',o.hat?'Yes, it has.':'No, it hasn’t.',[o.hat?'No, it hasn’t.':'Yes, it has.'],{p}),
+ c('Has it got a scarf?',o.scarf?'Yes, it has.':'No, it hasn’t.',[o.scarf?'No, it hasn’t.':'Yes, it has.'],{p}),
+ c('How many buttons has it got?',cap(NUM[o.b])+'.',[1,2,3,4,5].filter(z=>z!=o.b).slice(0,3).map(z=>cap(NUM[z])+'.'),{p}),
+ c('What colour is it?',cap(o.c)+'.',['blue','white','pink','green'].filter(z=>z!=o.c).map(z=>cap(z)+'.'),{p}),
+ c('How many buttons ___?','has it got',['it has got','has got it'],{ru:'Сколько у него пуговиц?',h:hq}),
+ c('It is a ___.','snowman',['snowmen'],{ru:'Это снеговик.',h:'Один — snowman, много — snowmen.'}),
+ c('It ___ a scarf.','has got',['is','have got'],{ru:'У него есть шарф.',h:'It is a scarf значит «это шарф». У него есть — has got.'}),
+ c('My snowman ___ blue.','is',['has','are'],{ru:'Мой снеговик синий.'}),
+ m([['what','что'],['where','где'],['who','кто'],['how','как'],['how many','сколько']]),
+ b('У него есть шляпа?','Has it got a hat?',['is'],{h:hq}),b('Сколько у него пуговиц?','How many buttons has it got?',['is'],{h:hq}),b('У него нет ушей.','It hasn’t got ears.',['isn’t']),b('Какого цвета твой снеговик?','What colour is your snowman?',['has']),
+ ...some([['снеговик','snowman'],['шарф','scarf'],['шляпа','hat']],2).map(z=>w(...z))]}},
+{id:'words',r:1,n:'Транспорт, семья, времена года',d:'plane, brother, spring и другие слова',p:['face',{c:'yellow'}],
+ th:[['bus, car, train, metro, bike, plane, ship','автобус, машина, поезд, метро, велосипед, самолёт, корабль'],['mother, father, sister, brother','мама, папа, сестра, брат'],['spring, summer, autumn, winter','весна, лето, осень, зима']],
+ g:()=>{const A=[['bus','автобус'],['car','машина'],['train','поезд'],['bike','велосипед'],['plane','самолёт'],['ship','корабль']],F=[['mother','мама'],['father','папа'],['sister','сестра'],['brother','брат']],E=[['spring','весна'],['summer','лето'],['autumn','осень'],['winter','зима']],all=[...A,...F,...E];return[
+ m(some(A,5)),m(F),m(E),
+ s(['транспорт','семья'],some(A,3).map(z=>[z[0],0]).concat(some(F,3).map(z=>[z[0],1]))),
+ c('___ is white.','Winter',['Summer','Spring'],{ru:'Зима белая.'}),c('___ is green.','Spring',['Winter','Autumn'],{ru:'Весна зелёная.'}),c('Autumn is ___.','yellow',['white','blue'],{ru:'Осень жёлтая.'}),
+ ...some(all,4).map(([e,r])=>w(r,e)),
+ ...some(all,2).map(([e])=>l(e,some(all.filter(z=>z[0]!=e),2).map(z=>z[0]))),
+ b('Лето яркое.','Summer is bright.',['are']),b('Кто это? Это мой папа.','Who is it It is my father.',[],{show:'Who is it? It is my father.'})]}},
+{id:'read',r:1,n:'Читаем и понимаем',d:'Короткие рассказы и вопросы',p:['abc',{x:'ABC',s:62}],
+ th:[['I like apples.','Мне нравятся яблоки'],['I don’t like ice cream.','Мне не нравится мороженое'],['I haven’t got a dog.','У меня нет собаки'],['but','но']],
+ g:()=>{const X=[['My name is Ben. I am 9. I have got a sister, but I haven’t got a brother. I like cakes, but I don’t like apples. I can ski very well, but I can’t skate.',[['Has Ben got a sister?','Yes, he has.',['No, he hasn’t.']],['Can Ben skate?','No, he can’t.',['Yes, he can.']],['Ben likes ___.','cakes',['apples']],['Ben is ___.','nine',['eight','ten']]]],
+ ['This is my cat. Her name is Kate. She is white and grey. She has got green eyes. Kate can run and jump, but she can’t swim. Where is she? She is behind the window!',[['Who is Kate?','A cat.',['A girl.','A bird.']],['What colour are her eyes?','Green.',['Grey.','White.']],['Can Kate swim?','No, she can’t.',['Yes, she can.']],['Where is Kate?','Behind the window.',['Under the table.','In the box.']]]],
+ ['It is winter. My brother and I can make a snowman. Our snowman is big. It has got a red hat and three buttons, but it hasn’t got a scarf. My father can dig snow.',[['Has the snowman got a scarf?','No, it hasn’t.',['Yes, it has.']],['How many buttons has it got?','Three.',['Two.','Four.']],['The hat is ___.','red',['blue','green']],['Who can dig snow?','My father.',['My brother.','My mother.']]]]];
+ return[...sh(X).flatMap(([txt,q])=>some(q,3).map(z=>({...c(...z),txt}))),
+ b('Мне нравятся бананы, но я не люблю мороженое.','I like bananas but I don’t like ice cream.',[]),b('Как дела?','How are you?',['is']),b('У меня нет собаки.','I haven’t got a dog.',['hasn’t'])]},keep:1},
+
+/* ---------- новые темы ---------- */
+{id:'plural',n:'Один и много',d:'cat — cats, box — boxes, man — men',p:['cats',{n:3}],
+ th:[['one cat — two cats','Обычно просто добавляем s'],['one box — two boxes','После x, s, sh, ch добавляем es: buses, foxes, dishes'],['one baby — two babies','Согласная + y: y меняется на ies. Но boy — boys'],['one man — two men','Слова-хитрецы: man — men, snowman — snowmen, woman — women'],['one child — two children','И ещё: foot — feet, tooth — teeth, mouse — mice']],
+ g:()=>[
+ c('two ___','cats',['cat','cates'],{p:['cats',{n:2}]}),c('one ___','ball',['balls'],{p:['cats',{n:1,k:'ball'}]}),
+ c('three ___','boxes',['boxs','box'],{h:'После x добавляем es.'}),c('two ___','buses',['buss','busies'],{h:'После s добавляем es.'}),c('four ___','babies',['babys','babyes'],{h:'baby: y превращается в ies.'}),c('two ___','snowmen',['snowmans','snowman'],{h:'man — men, поэтому snowman — snowmen.'}),
+ s(['+ s','+ es'],[['cat',0],['box',1],['car',0],['bus',1],['fox',1],['train',0]],'После x, s, sh, ch — es.'),
+ m([['man','men'],['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice']],'Эти слова надо просто запомнить.'),
+ s(['один','много'],[['men',1],['child',0],['feet',1],['mouse',0],['teeth',1],['man',0]]),
+ b('У меня две кошки.','I have got two cats.',['cat']),b('У него три подарка.','He has got three gifts.',['gift']),
+ w('две коробки: two …','boxes'),w('много детей','children'),w('два снеговика: two …','snowmen')]},
+{id:'there',n:'There is и there are',d:'Что есть в комнате',p:['room'],
+ th:[['There is a cat on the table.','Есть один предмет — there is'],['There are three balls under the table.','Есть несколько — there are'],['Is there a cat? Yes, there is.','В вопросе is и are идут первыми'],['There isn’t a dog. There aren’t two cats.','Чего-то нет'],['How many balls are there?','Сколько там мячей?']],
+ g:()=>{const p=['room'],h='Один — there is, много — there are.';return[
+ c('There ___ a cat on the table.','is',['are'],{p,h}),c('There ___ three balls under the table.','are',['is'],{p,h}),c('There ___ a window in the room.','is',['are'],{p,h}),c('There ___ two pictures in the room.','are',['is'],{p,h}),
+ c('Is there a dog in the room?','No, there isn’t.',['Yes, there is.'],{p}),c('How many balls are there?','There are three.',['There are two.','There is one.'],{p}),
+ c('There is a box ___ the table.','by',['on','under'],{p}),
+ s(['There is','There are'],[['a cat',0],['two boxes',1],['a table',0],['three balls',1],['a window',0],['four chairs',1]],h),
+ c('___ there a window in the room?','Is',['Are','Has'],{p}),
+ b('На столе есть кот.','There is a cat on the table.',['are'],{h:'Начинаем с there is, а место ставим в конец.',alt:['On the table there is a cat.']}),b('Под столом три мяча.','There are three balls under the table.',['is'],{h:'Начинаем с there are, а место ставим в конец.',alt:['Under the table there are three balls.']}),b('Сколько там мячей?','How many balls are there?',['is']),
+ w('окно','window'),w('стул','chair')]}},
+{id:'simple',n:'Что я делаю всегда',d:'I like, he likes, she doesn’t like',p:['mon',{c:'pink',eyes:2,mood:'happy'}],
+ th:[['I like cakes. We play hockey.','Это Present Simple: что бывает обычно'],['He likes cakes. She plays hockey.','he, she, it: добавляем s'],['He goes to school.','go — goes, do — does, have — has'],['I don’t like apples.','Не: I, you, we, they + don’t'],['He doesn’t like apples.','Не: he, she, it + doesn’t. Буква s уходит'],['Do you like apples? Does he like apples?','В вопросе впереди do или does']],
+ g:()=>{const h='he, she, it — с буквой s. Остальные — без неё.',h2='После doesn’t и does буква s больше не нужна.';return[
+ c('I ___ cakes.','like',['likes'],{h}),c('He ___ cakes.','likes',['like'],{h}),c('My sister ___ hockey.','plays',['play'],{h:'My sister — это she, значит нужна s.'}),c('They ___ in the house.','live',['lives'],{h}),c('He ___ to school.','goes',['go','gos'],{h:'go — goes.'}),
+ s(['like','likes'],[['I',0],['he',1],['we',0],['she',1],['they',0],['my cat',1]],h),
+ c('I ___ like ice cream.','don’t',['doesn’t'],{ru:'Я не люблю мороженое.'}),c('She ___ like apples.','doesn’t',['don’t'],{ru:'Она не любит яблоки.'}),c('He doesn’t ___ tea.','like',['likes'],{h:h2}),c('___ you like bananas?','Do',['Does','Are'],{h:'you — do, he и she — does.'}),
+ m([['play','играть'],['read','читать'],['live','жить'],['go','идти, ходить'],['eat','есть, кушать']]),
+ b('Он любит бананы.','He likes bananas.',['like'],{h}),b('Мой брат не любит торты.','My brother doesn’t like cakes.',['don’t'],{h:h2}),b('Ты любишь яблоки?','Do you like apples?',['are']),
+ w('Он играет: he …','plays',{h}),w('нравиться, любить','like')]}},
+{id:'day',n:'Мой день: время и дни',d:'It is seven o’clock. On Monday.',p:['clock',{h:7}],
+ th:[['It is seven o’clock.','Ровно семь часов'],['It is half past seven.','Половина после семи, то есть 7:30'],['I get up at seven o’clock.','Во сколько — at'],['I play hockey on Monday.','В какой день — on'],['Monday, Tuesday, Wednesday, Thursday, Friday','понедельник, вторник, среда, четверг, пятница'],['Saturday, Sunday','суббота, воскресенье. Дни всегда с большой буквы']],
+ g:()=>{const H=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];const cl=half=>{const n=1+R(12),f=k=>half?`It is half past ${H[k]}.`:`It is ${H[k]} o’clock.`,o=n%12+1,q=(n+3)%12+1;return c('What time is it?',f(n),[f(o),f(q)],{p:['clock',{h:n,half}],h:half?'Большая стрелка внизу: half past — половина после.':'Большая стрелка на 12: o’clock.'})};return[
+ cl(0),cl(0),cl(1),cl(1),
+ m([['Monday','понедельник'],['Tuesday','вторник'],['Wednesday','среда'],['Thursday','четверг'],['Friday','пятница']]),
+ m([['get up','вставать'],['have breakfast','завтракать'],['go to school','идти в школу'],['do homework','делать уроки'],['go to bed','ложиться спать']]),
+ c('Friday, Saturday, ___','Sunday',['Monday','Thursday']),c('Monday, Tuesday, ___','Wednesday',['Friday','Sunday']),
+ c('I get up ___ seven o’clock.','at',['on','in'],{h:'Время — at.'}),c('We play hockey ___ Friday.','on',['at','in'],{h:'День недели — on.'}),
+ b('Я встаю в семь часов.','I get up at seven o’clock.',['on'],{alt:['At seven o’clock I get up.']}),b('Он ложится спать в девять часов.','He goes to bed at nine o’clock.',['go'],{alt:['At nine o’clock he goes to bed.']}),b('Который час?','What time is it?',['has']),
+ w('воскресенье','Sunday'),w('понедельник','Monday')]}},
+{id:'cont',n:'Что происходит сейчас',d:'He is running. Are you reading?',p:['mon',{c:'blue',eyes:2,legs:2,pose:'run'}],
+ th:[['I am running.','Прямо сейчас: am, is, are + слово с ing'],['She is jumping. They are swimming.','he, she, it — is. you, we, they — are'],['make — making, skate — skating','Немая e уходит'],['run — running, swim — swimming','Короткое слово: последняя буква удваивается'],['He isn’t sleeping. Is he sleeping?','Не спит. Спит ли он?'],['I run every day. I am running now.','every day — обычно, now — сейчас']],
+ g:()=>{const V={run:'running',jump:'jumping',swim:'swimming',sleep:'sleeping'},vs=Object.values(V);return[
+ ...some(Object.keys(V),3).map(v=>c('What is he doing? He is ___.',V[v],vs.filter(z=>z!=V[v]).slice(0,3),{p:['mon',{c:pk(['blue','pink','yellow']),eyes:2,legs:2,pose:v}]})),
+ c('I ___ reading.','am',['is','are'],{h:hBe}),c('They ___ playing hockey.','are',['is','am'],{h:hBe}),c('She is ___ a cake.','making',['makeing','make'],{h:'make: немая e уходит, making.'}),c('He is ___.','running',['runing','run'],{h:'run: удваиваем n, running.'}),
+ s(['обычно','сейчас'],[['I play every day.',0],['I am playing.',1],['He runs.',0],['He is running.',1],['We are eating.',1],['She reads.',0]],'am, is, are + ing — это сейчас.'),
+ m([['run','running'],['swim','swimming'],['make','making'],['play','playing'],['skate','skating']]),
+ c('Is he sleeping?','Yes, he is.',['No, he isn’t.'],{p:['mon',{c:'pink',eyes:2,legs:2,pose:'sleep'}]}),c('Is he swimming?','No, he isn’t.',['Yes, he is.'],{p:['mon',{c:'yellow',eyes:2,legs:2,pose:'jump'}]}),
+ b('Они плавают (сейчас).','They are swimming.',['is']),b('Мой брат сейчас катается на коньках.','My brother is skating now.',['are'],{alt:['Now my brother is skating.','My brother is now skating.']}),b('Что ты делаешь?','What are you doing?',['is']),
+ w('прыгать → прыгает сейчас: he is …','jumping'),w('плавать → плавает сейчас: he is …','swimming')]}}
+];
+const byId=id=>T.find(t=>t.id==id);
+
+/* ---------- миссии ---------- */
+/* движение и разговор между заданиями: [что сделать, пример] */
+const ACT={
+abc:[['Встань и читай вслух: cat, cake, run, name, hat, cute. Нет немой e — присядь, есть немая e — подпрыгни!','cat, cake, run, name, hat, cute']],
+be:[['Найди в комнате и потрогай что-нибудь красное, белое и коричневое. Каждый раз говори, какого оно цвета','It is red. It is white. It is brown.']],
+can:[['Покажи движение и скажи, что ты это умеешь. Три разных!','I can jump. I can run. I can swim.'],['А что ты не умеешь?','I can’t fly.']],
+where:[['Возьми игрушку и спрячь её в трёх местах. Каждый раз говори, где она','It is under the table. It is behind the box.']],
+my:[['Покажи на себя, на соседа, на маму или брата и назови пару слов','I — my, you — your, she — her, he — his']],
+have:[['Скорчи монстрика! Сколько у него глаз, рук и ушей?','He has got two eyes. He has got two arms.']],
+snow:[['Изобрази снеговика, замри на пять секунд и ответь: Have you got a hat?','Yes, I have. / No, I haven’t.']],
+words:[['Покажи без слов самолёт, поезд и велосипед. Потом назови их по-английски','plane, train, bike']],
+read:[['Расскажи о себе три фразы самым страшным монстриным голосом','My name is … I am … I like …']],
+plural:[['Беги считать! Сколько в комнате окон, стульев и книг?','one window, two chairs, ten books'],['Покажи пальцем и скажи: одна нога, две ноги. Один зуб, все зубы','one foot, two feet, one tooth, teeth']],
+there:[['Закрой глаза и вспомни комнату. Что в ней есть? Назови три вещи и проверь себя','There is a table. There are two chairs.']],
+simple:[['Хлопай, если любишь, и топай, если нет: cakes, apples, bananas, ice cream. И скажи это','I like cakes. I don’t like apples.']],
+day:[['Покажи руками стрелки: семь часов, потом девять, потом половину шестого','It is seven o’clock. It is nine o’clock. It is half past five.']],
+cont:[['Прыгай на месте и одновременно говори, что ты делаешь. Потом плыви, потом спи','I am jumping. I am swimming. I am sleeping.']]};
+const ZOO=[['Bob','blue',2,2,2,2],['Lily','pink',3,4,2,1],['Max','green',4,2,1,2],['Zed','red',2,5,2,3],['Pam','yellow',5,3,2,2],['Tom','grey',3,2,4,2],['Kiki','orange',2,3,3,1],['Rex','brown',4,4,2,2],['Snow','white',3,3,2,2],['Nina','pink',5,2,4,3],['Gus','green',2,6,2,2],['Dot','blue',6,3,2,1],['Fizz','yellow',3,5,3,3],['King','red',6,6,4,4]].map(([n,c,eyes,legs,arms,ears])=>({n,c,eyes,legs,arms,ears}));
+const stages=t=>t.r?[['q',0,t.keep?3:5],['a'],['q',0,t.keep?3:5],['g']]:[['h',0,2],['q',0,4],['h',2,9],['q',4,5],['a'],['g'],['q',4,3]];
+
+/* ---------- состояние ---------- */
+const KEY='monster-en-1';let S={done:{},err:[],voice:true,les:{},cur:null},C=null;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let L=null,ans=null;
+const TTS='speechSynthesis' in self;
+const say=(x,force)=>{if(!TTS||!(S.voice||force)||!x)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.replace(/’/g,"'"));u.lang='en-GB';u.rate=.85;const v=speechSynthesis.getVoices().find(z=>/^en[-_](GB|US)/.test(z.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+const norm=x=>x.toLowerCase().replace(/['`´‘]/g,'’').replace(/[.,!?]/g,'').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const key=t=>[t.t,t.q||t.ru||'',t.a||JSON.stringify(t.pairs||t.items),(t.txt||'').slice(0,20)].join('|');
+
+const bar=x=>{const n=C?stages(byId(C.id)).length:1;$('#pb').style.width=(C?(C.st+x)/n:x)*100+'%'};
+function page(){$('#home').hidden=true;$('#play').hidden=false;$('#rule').hidden=true;$('#fb').hidden=true;scrollTo(0,0)}
+function mission(id){const cur=S.cur&&S.cur.id==id?S.cur:null,t=byId(id),i=T.indexOf(t);C={id,st:cur?cur.st:0,ok:cur?cur.ok:0,n:cur?cur.n:0,used:[]};L=null;page();bar(0);
+ $('#box').innerHTML=`<div class="end"><div class="pic">${pic(t.p)}</div><h2>${t.n}</h2><p style="margin:12px 0 20px">${cur&&cur.st?'Продолжаем с того места, где остановились.':S.done[id]?'Вопросы будут новые. Попробуй на три звезды!':'В конце миссии тебя ждёт новый монстрик.'}</p><button class="big" id="ok">Поехали</button></div>`;$('#ok').onclick=run}
+function run(){const t=byId(C.id),s=stages(t)[C.st];S.cur={id:C.id,st:C.st,ok:C.ok,n:C.n};save();page();bar(0);
+ if(s[0]=='q'){let q=t.g().slice(s[1]).filter(z=>(TTS||z.t!='l')&&!C.used.includes(key(z)));if(t.r&&!t.keep)q=sh(q);else if(s[1])q=sh(q);q=q.slice(0,s[2]);q.sort((a,b)=>ORD[a.t]-ORD[b.t]);q.forEach(z=>{z.id=t.id;C.used.push(key(z))});L={id:t.id,q,i:0,n:q.length,right:0,seen:0};task()}
+ else if(s[0]=='h'){L={id:t.id,q:[],i:0,th:1,cut:s};theory(stageNext)}
+ else if(s[0]=='a')act(ACT[t.id],0);
+ else if(['be','my','have'].includes(t.id)){L={id:'ttt'};game()}else{L={id:'sno'};snow(t.id)}}
+function act(a,i){L={id:'act'};bar(0);$('#box').innerHTML=`<h3>Вставай, разминка!</h3><div class="pic">${pic(['mon',{c:'blue',eyes:2,legs:2,pose:'jump'}])}</div><p class="en q">${a[i][0]}</p><div id="an" hidden class="txt" style="margin-top:14px"></div><div class="row" style="margin-top:18px"><button class="big" id="fw">Сделал!</button><button class="ghost" id="sw">Как сказать?</button></div>`;
+ $('#sw').onclick=()=>{$('#an').textContent=a[i][1];$('#an').hidden=false;$('#sw').hidden=true;say(a[i][1].replace(/—|…/g,','))};$('#fw').onclick=()=>i<a.length-1?act(a,i+1):stageNext()}
+function stageNext(){if(L&&L.seen){C.ok+=L.right;C.n+=L.seen}if(TTS)speechSynthesis.cancel();const t=byId(C.id);if(++C.st<stages(t).length)return run();
+ const p=C.n?C.ok/C.n:1,st=p>=.9?3:p>=.7?2:1,d=S.done[C.id],o=d||{s:0,r:0,n:0},z=ZOO[T.indexOf(t)];S.done[C.id]={s:Math.max(o.s,st),r:o.r+C.ok,n:o.n+C.n};S.cur=null;save();C=null;L=null;page();bar(1);
+ const id=t.id,line=`${z.n} has got ${NUM[z.eyes]} eyes and ${NUM[z.legs]} legs.`;
+ $('#box').innerHTML=`<div class="end"><div class="pic bob">${pic(['mon',{...z,mood:'happy'}])}</div><h2>${d?'И снова победа!':'Новый монстрик: '+z.n+'!'}</h2><p class="en" style="font-size:22px;margin-top:10px">${line}</p><div class="st">${[1,2,3].map(i=>star(i<=st)).join('')}</div><div class="row" style="justify-content:center"><button class="big" id="hm2">К монстрикам</button><button class="ghost" id="ag">Ещё раз</button></div></div>`;say(line);$('#hm2').onclick=home;$('#ag').onclick=()=>mission(id)}
+
+/* ---------- снежки ---------- */
+function words(id){const w={};for(const k of id=='abc'?['words']:[id,({read:'words',there:'where'})[id]])if(k)byId(k).g().filter(z=>z.t=='m').forEach(z=>z.pairs.forEach(p=>w[p[1]]=p[0]));return Object.entries(w)}
+let snT=0;
+function snow(id){
+ const all=id?words(id):T.filter(t=>S.done[t.id]&&t.id!='abc'&&t.id!='plural'&&t.id!='cont').flatMap(t=>words(t.id)),W=all.length>4?all:words('words').concat(words('can'));
+ $('#rule').hidden=true;$('#fb').hidden=true;let n=0,hit=0;const N=8,q=sh([...W,...W]).slice(0,N);
+ const rnd=()=>{clearTimeout(snT);if(!L||L.id!='sno')return;if(n>=N)return end();bar(n/N);const [ru,en]=q[n],o=sh([en,...some([...new Set(W.map(z=>z[1]))].filter(z=>z!=en),2)]),d=Math.max(5,8.5-hit*.35);
+  $('#box').innerHTML=`<h3>Снежки: лови нужное слово, пока не упало. Поймано: ${hit}</h3><p class="en q" style="text-align:center">${ru}</p><div class="sky">${o.map((z,i)=>`<button class="sn" style="left:${2+i*33}%;--d:${d+i%2*.8}s">${esc(z)}</button>`).join('')}</div>`;
+  let dn=0;const fin=(ok,el)=>{if(dn)return;dn=1;clearTimeout(snT);if(ok)hit++;n++;document.querySelectorAll('.sn').forEach(z=>{z.style.animationPlayState='paused';z.classList.add(z.textContent==en?'good':'x')});if(el&&!ok)el.classList.add('bad');say(en);snT=setTimeout(rnd,ok?800:1700)};
+  document.querySelectorAll('.sn').forEach(e=>e.onclick=()=>fin(e.textContent==en,e));snT=setTimeout(()=>fin(false),d*1000)};
+ const end=()=>{bar(1);$('#box').innerHTML=`<div class="end"><div class="pic">${pic(['snow',{c:'blue'}])}</div><h2>Поймано ${hit} из ${N}</h2><div class="row" style="justify-content:center;margin-top:18px">${C?'<button class="big" id="nx2">Дальше</button>':''}<button class="${C?'ghost':'big'}" id="re">Сыграть ещё</button></div></div>`;if(C)$('#nx2').onclick=stageNext;$('#re').onclick=()=>snow(id)};
+ $('#box').innerHTML=`<div class="end"><h2>Игра «Снежки»</h2><p style="margin:12px 0 20px">Сверху слово, вниз летят три снежка. Нажми на тот, где верный ответ.</p><button class="big" id="ok">Играть</button></div>`;$('#ok').onclick=rnd}
+function home(){
+ clearTimeout(snT);C=null;L=null;$('#play').hidden=true;$('#home').hidden=false;
+ const tile=t=>{const d=S.done[t.id]||{};return `<button class="tile" data-id="${t.id}">${pic(t.p)}<div><b>${t.n}</b><span>${t.d}</span><div class="st" role="img" aria-label="Звёзд: ${d.s||0} из 3">${[1,2,3].map(i=>star(i<=(d.s||0))).join('')}</div></div></button>`};
+ $('#rev').innerHTML=T.filter(t=>t.r).map(tile).join('');$('#nov').innerHTML=T.filter(t=>!t.r).map(tile).join('');
+ const nx=S.cur?byId(S.cur.id):T.find(t=>!S.done[t.id]);$('#go').textContent=S.cur?'Продолжить: '+nx.n:nx?(nx==T[0]?'Начать миссию':'Дальше: '+nx.n):'Сыграть ещё раз';$('#go').dataset.id=(nx||pk(T)).id;
+ const hv=T.filter(t=>S.done[t.id]).length;$('#mc').textContent=hv?`Собрано ${hv} из ${T.length}.`:'Пока пусто. Первый появится после первой миссии.';
+ $('#zoo').innerHTML=T.map((t,i)=>{const z=ZOO[i],on=S.done[t.id];return `<div class="${on?'':'lk'}">${pic(['mon',z])}${on?z.n:'?'}</div>`}).join('');
+ $('#errs').textContent=S.err.length?`Работа над ошибками: ${S.err.length}`:'Ошибок пока нет';$('#errs').disabled=!S.err.length;
+ $('#voice').textContent=S.voice?'Голос включён':'Голос выключен';$('#voice').setAttribute('aria-pressed',S.voice);$('#voice').hidden=!TTS;
+ $('#stat').innerHTML=T.map(t=>{const d=S.done[t.id],v=d&&d.n?Math.round(d.r/d.n*100):0;return `<div class="bar"><span>${t.n}</span><i><u style="width:${v}%"></u></i><b>${d?v+'%':'нет'}</b></div>`}).join('');
+}
+const ORD={c:0,l:1,s:1,m:1,b:2,w:3};
+function start(id){let q;
+ if(id=='exam')q=sh(T.filter(z=>z.r).flatMap(z=>{let g=z.g().filter(k=>k.t!='l');g.forEach(k=>k.id=z.id);return some(g,2)}));
+ else q=some(S.err,8);
+ C=null;L={id,q,i:0,n:q.length,right:0,seen:0};show()}
+function show(){$('#home').hidden=true;$('#play').hidden=false;$('#top').hidden=false;$('#fb').hidden=true;scrollTo(0,0);if(L.id=='ttt')return game();if(L.id=='sno')return snow();task()}
+function theory(back){
+ const t=byId((L.q[L.i]||{}).id||L.id);$('#rule').hidden=true;$('#fb').hidden=true;
+ $('#box').innerHTML=`<div class="pic">${pic(t.p)}</div><h2>${t.n}</h2><ul class="th">${(L.cut?t.th.slice(L.cut[1],L.cut[2]):t.th).map(([e,r])=>`<li><div><div class="en">${e}</div><small>${r}</small></div>${TTS&&/[a-z]{2}/i.test(e)?`<button data-say="${esc(e.replace(/—/g,','))}" aria-label="Послушать">${SPK}</button>`:'<i></i>'}</li>`).join('')}</ul><button class="big" id="ok">${L.th?'К заданиям':'Вернуться к заданию'}</button>`;
+ $('#ok').onclick=back}
+const HEAD={c:'Выбери ответ',b:'Собери предложение',m:'Найди пары',s:'Разложи слова: куда это?',w:'Напиши по-английски',l:'Послушай и выбери'};
+function task(){
+ if(L.i>=L.q.length)return C?stageNext():finish();
+ const t=L.q[L.i];ans=null;$('#rule').hidden=false;$('#fb').hidden=true;scrollTo(0,0);
+ bar(L.i/L.q.length);
+ const top=`<h3>${t.txt?'Прочитай и ответь':HEAD[t.t]}</h3>${t.txt?`<div class="txt">${esc(t.txt)}</div>`:''}${t.p?`<div class="pic">${pic(t.p)}</div>`:''}`,B=$('#box');
+ if(t.t=='c'||t.t=='l'){
+  const o=sh(t.o);
+  B.innerHTML=top+(t.t=='l'?`<button class="say" data-say="${esc(t.a)}">${SPK}Послушать</button>`:`<div class="en q">${esc(t.q).replace(/_+/,'<u id="gap">&nbsp;&nbsp;&nbsp;</u>')}</div>${t.ru?`<p class="ru">${t.ru}</p>`:''}`)+`<div class="opts">${o.map((x,i)=>`<button class="o" data-i="${i}">${esc(x)}</button>`).join('')}</div>`+(t.t=='l'?'<p style="margin-top:14px"><button class="ghost" id="skip">Не слышно, пропустить</button></p>':'');
+  if(t.t=='l'){say(t.a,1);$('#skip').onclick=()=>{L.q.splice(L.i,1);if(!t.rep)L.n--;task()}}
+  B.querySelectorAll('.opts .o').forEach(e=>e.onclick=()=>{const x=o[e.dataset.i],ok=x==t.a;B.querySelectorAll('.opts .o').forEach(z=>{z.disabled=true;if(o[z.dataset.i]==t.a)z.classList.add('good')});if(!ok)e.classList.add('bad');if($('#skip'))$('#skip').remove();
+   const g=$('#gap');if(g)g.textContent=t.a;const full=t.q&&/_/.test(t.q)?t.q.replace(/_+/,t.a):t.a;done(ok,full,full)})
+ }else if(t.t=='b'){
+  const ws=t.a.replace(/[.?!]$/,'').split(' ').map((x,i)=>i==0&&!/^(I|My name)$/.test(x)?x[0].toLowerCase()+x.slice(1):x),all=[...ws,...(t.x||[])];let o=sh(all);if(o.slice(0,ws.length).join()==ws.join())o.reverse();let sel=[];const end=(t.a.match(/[.?!]$/)||[''])[0];
+  B.innerHTML=top+`<p class="en q">${t.ru}</p><div class="line" id="ln"></div><div class="bank">${o.map((x,i)=>`<button class="o" data-i="${i}">${esc(x)}</button>`).join('')}</div><button class="big" id="ok" disabled>Проверить</button>`;
+  const dr=()=>{$('#ln').innerHTML=sel.map((k,i)=>`<button class="o" data-k="${i}">${esc(i?o[k]:cap(o[k]))}</button>`).join('')+(sel.length?`<b>${end}</b>`:'');B.querySelectorAll('.bank .o').forEach((e,i)=>{e.disabled=sel.includes(i);e.classList.toggle('used',sel.includes(i))});$('#ok').disabled=!sel.length};
+  B.querySelector('.bank').onclick=e=>{const z=e.target.closest('.o');if(z&&!ans){sel.push(+z.dataset.i);dr()}};
+  $('#ln').onclick=e=>{const z=e.target.closest('.o');if(z&&!ans){sel.splice(+z.dataset.k,1);dr()}};
+  $('#ok').onclick=()=>{const v=norm(sel.map(k=>o[k]).join(' ')),ok=[t.a,...(t.alt||[])].some(z=>norm(z)==v);$('#ok').hidden=true;done(ok,t.show||t.a,t.show||t.a)}
+ }else if(t.t=='w'){
+  B.innerHTML=top+`<label class="en q" for="inp" style="display:block;margin-bottom:12px">${t.ru}</label><form id="fm"><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en"><p class="ru" id="tip" style="margin:10px 0 0;min-height:26px"></p><div class="row"><button class="big">Проверить</button><button type="button" class="ghost" id="hint">Подсказка</button></div></form>`;
+  let n=0;$('#hint').onclick=()=>{n=Math.min(n+1,t.a.length-1);$('#tip').textContent=t.a.slice(0,n)+' _'.repeat(t.a.length-n)};
+  $('#fm').onsubmit=e=>{e.preventDefault();if(ans){next();return}const v=norm($('#inp').value);if(!v)return;const ok=v==norm(t.a)||(t.a=='grey'&&v=='gray');$('#inp').readOnly=true;$('#fm .row').hidden=true;done(ok,t.a,t.a)};
+  if(matchMedia('(hover:hover)').matches)$('#inp').focus()
+ }else if(t.t=='m'){
+  const a=sh(t.pairs),d=sh(t.pairs);let x=null,y=null,left=a.length,bad=0;
+  B.innerHTML=top+`<div class="two"><div>${a.map((z,i)=>`<button class="o" data-a="${i}">${esc(z[0])}</button>`).join('')}</div><div>${d.map((z,i)=>`<button class="o" data-d="${i}">${esc(z[1])}</button>`).join('')}</div></div>`;
+  B.querySelector('.two').onclick=e=>{const z=e.target.closest('.o');if(!z||z.disabled)return;const L1='a' in z.dataset;if(L1){x&&x.classList.remove('on');x=z;if(/^[a-z ]/i.test(z.textContent))say(z.textContent)}else{y&&y.classList.remove('on');y=z}z.classList.add('on');
+   if(x&&y){const X=x,Y=y;x=y=null;X.classList.remove('on');Y.classList.remove('on');if(a[X.dataset.a]==d[Y.dataset.d]){X.disabled=Y.disabled=true;X.classList.add('good');Y.classList.add('good');if(!--left)done(bad<2,t.pairs.map(p=>p.join(' — ')).join(', '),'')}else{bad++;X.classList.add('bad');Y.classList.add('bad');setTimeout(()=>{X.classList.remove('bad');Y.classList.remove('bad')},600)}}}
+ }else{
+  const it=sh(t.items);let i=0,bad=0;
+  B.innerHTML=top+`<p class="en q" id="wd" style="text-align:center;min-height:52px"></p><div class="two">${t.cols.map((z,k)=>`<button class="col en" data-k="${k}"><b>${esc(z)}</b></button>`).join('')}</div>`;
+  const put=()=>{$('#wd').textContent=it[i][0]};put();
+  B.querySelector('.two').onclick=e=>{const z=e.target.closest('.col');if(!z||ans)return;const [x,k]=it[i],ok=k==z.dataset.k,to=B.querySelector(`[data-k="${k}"]`);if(!ok)bad++;const sp=document.createElement('span');sp.textContent=x.replace('_',t.cols[k][0]);sp.style.color=ok?'var(--ok)':'var(--no)';to.append(sp);if(!/_/.test(x))say(x);if(++i<it.length)put();else{$('#wd').textContent='Готово';done(bad<2,bad?`Не на месте было слов: ${bad}`:'Все слова на месте','')}}
+ }
+}
+const YES=['Верно!','Отлично!','Точно!','Молодец!','Супер!'];
+let combo=0;
+function done(ok,full,voice){
+ if(ans)return;ans={ok};const t=L.q[L.i],k=key(t);
+ if(!t.rep)L.seen++;combo=ok?combo+1:0;if(ok){if(!t.rep)L.right++;if(L.id=='errs')S.err=S.err.filter(z=>key(z)!=k)}
+ else{if((t.rep||0)<1)L.q.push({...t,rep:(t.rep||0)+1});if(!S.err.some(z=>key(z)==k)){const z={...t};delete z.rep;S.err.push(z);S.err=S.err.slice(-40)}}
+ save();if(voice)say(voice);
+ const f=$('#fb');f.className=ok?'':'no';f.hidden=false;bar((L.i+1)/L.q.length);
+ f.innerHTML=`<div class="wrap"><div><b>${ok?(combo>2?combo+' подряд! ':'')+pk(YES):'Почти! Правильно так:'}</b><br><span class="en">${esc(full)}</span>${!ok&&t.h?`<br><small style="font-size:15px">${t.h}</small>`:''}</div><button class="big" id="nx">Дальше</button></div>`;
+ $('#nx').onclick=next;$('#nx').focus({preventScroll:true})}
+function next(){L.i++;task()}
+function finish(){
+ const p=L.n?L.right/L.n:1,st=p>=.9?3:p>=.7?2:1;$('#fb').hidden=true;$('#rule').hidden=true;$('#pb').style.width='100%';
+ $('#box').innerHTML=`<div class="end"><div class="pic">${pic(['mon',{mood:'happy',pose:'jump'}])}</div><h2>${st==3?'Блестяще!':st==2?'Хорошая работа!':'Всё пройдено!'}</h2><div class="st">${[1,2,3].map(i=>star(i<=st)).join('')}</div><p style="margin-bottom:20px">С первого раза верно: ${L.right} из ${L.n}.${st<3?' Ошибки ждут в разделе «Работа над ошибками».':''}</p><div class="row" style="justify-content:center"><button class="big" id="hm2">К миссиям</button>${L.id=='errs'?'':'<button class="ghost" id="ag">Ещё раз</button>'}</div></div>`;
+ const id=L.id;L.fin=1;$('#hm2').onclick=home;if($('#ag'))$('#ag').onclick=()=>start(id);scrollTo(0,0)}
+
+/* ---------- крестики-нолики ---------- */
+const PR=[['I','my'],['you','your'],['he','his'],['she','her'],['it','its'],['we','our'],['they','their']];
+function game(){
+ $('#rule').hidden=true;$('#fb').hidden=true;bar(0);
+ const cells=sh([...PR,...some(PR,2)]).map(p=>R(2)?p:[p[1],p[0]]),g=Array(9).fill(0),W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let cur=-1,over='';
+ const X=`<svg viewBox="0 0 100 100"><path d="M18 18l64 64m0-64L18 82" stroke="#ff7a1a" stroke-width="16" stroke-linecap="round"/></svg>`,O=wrap(monG({c:'green',arms:0,ears:2,legs:2}));
+ const win=k=>W.some(w=>w.every(i=>g[i]==k));
+ const bot=()=>{const f=g.map((z,i)=>z?-1:i).filter(i=>i>=0);if(!f.length)return;const thr=k=>f.find(i=>{g[i]=k;const r=win(k);g[i]=0;return r});let i=thr(2);if(i==null&&Math.random()<.5)i=thr(1);if(i==null)i=pk(f);g[i]=2};
+ const chk=()=>{over=win(1)?'Ты выиграл!':win(2)?'Выиграл монстрик. Реванш?':g.every(z=>z)?'Ничья!':''};
+ const dr=(msg)=>{$('#box').innerHTML=`<h3>Нажми на клетку и подбери пару: I — my, his — he. Верно — ставишь крестик, ошибся — ход пропал.</h3><div class="g">${cells.map((z,i)=>`<button class="o ${cur==i?'on':''}" data-i="${i}" ${g[i]||over?'disabled':''}>${g[i]==1?X:g[i]==2?O:z[0]}</button>`).join('')}</div><p class="en" style="text-align:center;font-size:22px;min-height:30px" role="status">${over||msg||''}</p><div class="opts" id="op"></div>`;
+  if(over)$('#op').innerHTML=`${C?'<button class="big" id="nx2">Дальше</button>':''}<button class="${C?'ghost':'big'}" id="re">Сыграть ещё</button>`,$('#re').onclick=game,C&&($('#nx2').onclick=stageNext);
+  else if(cur>=0){const [q,a]=cells[cur],side=PR.some(p=>p[1]==a&&p[0]==q)?1:0,o=sh([a,...some(PR.map(p=>p[side]).filter(z=>z!=a),2)]);$('#op').innerHTML=o.map(z=>`<button class="o">${z}</button>`).join('');$('#op').onclick=e=>{const z=e.target.closest('.o');if(!z)return;const ok=z.textContent==a;if(ok)g[cur]=1;cur=-1;chk();if(!over){bot();chk()}say(q+', '+a);dr(ok?'Верно: '+q+' — '+a:'Правильно: '+q+' — '+a)}}
+  $('#box .g').onclick=e=>{const z=e.target.closest('.o');if(z&&!z.disabled){cur=+z.dataset.i;dr()}}};
+ dr()}
+
+/* ---------- кнопки ---------- */
+document.addEventListener('click',e=>{const z=e.target.closest('[data-say]');if(z)say(z.dataset.say,1);const t=e.target.closest('.tile');if(t)mission(t.dataset.id)});
+$('#go').onclick=e=>mission(e.currentTarget.dataset.id);$('#exam').onclick=()=>start('exam');$('#errs').onclick=()=>S.err.length&&start('errs');
+$('#sno').onclick=()=>{C=null;L={id:'sno'};show()};$('#ttt').onclick=()=>{C=null;L={id:'ttt'};show()};$('#voice').onclick=()=>{S.voice=!S.voice;save();home()};
+$('#quit').onclick=()=>{if(TTS)speechSynthesis.cancel();home()};
+$('#rule').onclick=()=>{if(ans){const t=byId(L.q[L.i].id);$('#fb').hidden=true;theory(next);$('#ok').textContent='Дальше';return}theory(task)};
+$('#hm').innerHTML=monG({mood:'happy'});$('#hs').innerHTML=snowG({});
+$('#trees').innerHTML=[[90,250,1.2],[210,262,.9],[330,250,1.1],[900,262,1],[1010,255,1.3],[1120,262,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 30h12v18H-6Z" fill="#6b4326"/><path d="M0-70L34-14H18L42 32H-42L-18-14H-34Z" fill="#1f7a55"/><path d="M0-70L34-14H18L42 32H0Z" fill="#155c40"/><path d="M0-70L16-44Q0-34-16-44Z" fill="#fff"/></g>`).join('');
+$('#flakes').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${(i*137)%1200}" cy="${(i*71)%300}" r="${2+i%4}" opacity="${.5+i%3*.2}"/>`).join('');
+const hot=self.claude&&self.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({ms:!!C,L:L&&!L.fin&&!C?{...L,i:ans?L.i+1:L.i}:null}));
+const boot=d=>{home();if(d&&d.ms&&S.cur)mission(S.cur.id);else if(d&&d.L){L=d.L;show()}};
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+self.__T=T;self.__P=P;
+}
+</script>
+</body>
+</html>
